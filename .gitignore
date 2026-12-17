@@ -1,0 +1,14 @@
+# .NET build output
+desktop/**/bin/
+desktop/**/obj/
+desktop/publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# logs and scratch
+*.log
+*.tmp

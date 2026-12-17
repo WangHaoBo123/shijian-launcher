@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>2.0.0</Version>
+    <StartupObject>Shijian.App.Program</StartupObject>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AssemblyName>Shijian.UI</AssemblyName>
+    <RootNamespace>Shijian.App</RootNamespace>
+    <ApplicationIcon>..\..\..\assets\app-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shijian.Tests" />
+  </ItemGroup>
+
+  <Target Name="BuildResident" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="../Shijian.Host/Host.cpp;../Shijian.Host/Host.rc;../Shijian.Host/ShellLaunch.cpp;../Shijian.Host/build.cmd;../../../assets/app-icon.ico;Glass/Blur.hlsl"
+          Outputs="$(IntermediateOutputPath)native/Shijian.exe;$(IntermediateOutputPath)native/Shijian.Shell.dll;$(IntermediateOutputPath)native/Glass.vs.cso;$(IntermediateOutputPath)native/Glass.ps.cso">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\..\Shijian.Host\build.cmd&quot; &quot;$(MSBuildProjectDirectory)\$(IntermediateOutputPath)native&quot;" />
+  </Target>
+  <Target Name="IncludeNativeFiles" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildResident" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <EmbeddedResource Include="$(IntermediateOutputPath)native/Glass.vs.cso" LogicalName="Glass.vs.cso" WithCulture="false" />
+      <EmbeddedResource Include="$(IntermediateOutputPath)native/Glass.ps.cso" LogicalName="Glass.ps.cso" WithCulture="false" />
+      <Content Include="$(IntermediateOutputPath)native/Shijian.exe" TargetPath="Shijian.exe"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <Content Include="$(IntermediateOutputPath)native/Shijian.Shell.dll" TargetPath="Shijian.Shell.dll"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>
+
+
