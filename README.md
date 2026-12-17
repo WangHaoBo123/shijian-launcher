@@ -4,7 +4,7 @@
 
 <h1 align="center">拾简</h1>
 
-<p align="center">连按两次 <kbd>Alt</kbd>，打几个字，按 <kbd>Enter</kbd> 打开。</p>
+<p align="center">使用组合键打开应用搜索面板</p>
 
 <p align="center">
   <a href="https://github.com/WangHaoBo123/shijian-launcher/releases/download/v2.0.0/Shijian-2.0.0-win-x64.zip"><strong>下载 Windows x64 版</strong></a>　·
